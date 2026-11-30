@@ -6,6 +6,13 @@ Automasi CLI harian untuk **Zayro Trade** ([https://zayro.trade](https://zayro.t
 > **DISCLAIMER:**
 > Proyek ini dibuat semata-mata untuk **tujuan edukasi dan pembelajaran** mengenai interaksi smart contract EVM, EIP-712 session key, dan otomasi testnet berbasis Node.js. Segala risiko atau konsekuensi dari penggunaan script ini menjadi tanggung jawab pengguna masing-masing.
 
+## Tujuan Proyek (Edukasi)
+
+Repository ini disusun sebagai bahan belajar praktis mengenai:
+- **Interaksi EVM & `viem`**: Membaca state kontrak (`balanceOf`, `balances`, `staked`, `earned`) dan mengirim transaksi (`approve`, `deposit`, `stake`, `claim`).
+- **EIP-712 Typed Data & Session Key**: Mekanisme delegasi tanda tangan *one-click trading* (`RegisterSessionKey`, `OpenIntent`, `CloseIntent`) tanpa mengekspos kunci utama di setiap order.
+- **Resilience & Security Hygiene**: Penanganan *timeout*, *retry/backoff*, validasi *receipt*, write atomik pada store lokal, dan pemisahan kredensial via `.gitignore`.
+
 ---
 
 ## Fitur Utama
