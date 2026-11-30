@@ -4,6 +4,7 @@ import path from "node:path";
 import { toHex } from "viem";
 import { mnemonicToAccount, privateKeyToAccount } from "viem/accounts";
 import { checkWalletStatus } from "./checker.js";
+import { getPoints } from "./api.js";
 import { ZayroBot } from "./zayroBot.js";
 import { getSavedSessionKey } from "./sessionStore.js";
 import { c, printBanner, shortAddr } from "./logger.js";
@@ -203,6 +204,30 @@ async function runAutoForKey(pk, referralCode, index, total) {
 
   // 7. Complete daily/eligible missions (reads fresh on-chain staked balance)
   await bot.completeMissions(null).catch((e) => bot.log("err", `Missions: ${e.message}`));
+
+  // 8. Auto roulette spin if AUTO_SPIN=true, points >= 500, and >= 1 settled trade
+  const autoSpin = (process.env.AUTO_SPIN || "true").toLowerCase() === "true";
+  const postMissionState = await checkWalletStatus(bot.address, bot.sessionAccount?.address, {
+    giwaRpc: process.env.GIWA_RPC,
+    sepoliaRpc: process.env.ETH_SEPOLIA_RPC,
+  });
+  if (autoSpin && postMissionState.points >= 500) {
+    const ptsInfo = await getPoints(bot.address);
+    const trades = typeof ptsInfo?.trades === "number" ? ptsInfo.trades : 0;
+    if (trades > 0) {
+      let avail = postMissionState.points;
+      for (let s = 0; s < 5 && avail >= 500; s++) {
+        const draw = await bot.spinCase().catch((e) => {
+          bot.log("err", `Spin: ${e.message}`);
+          return null;
+        });
+        if (!draw) break;
+        avail -= 500;
+      }
+    } else {
+      bot.log("warn", `Roulette dilewati (butuh >= 1 trade selesai; points: ${postMissionState.points}).`);
+    }
+  }
 
   const finalState = await checkWalletStatus(bot.address, bot.sessionAccount?.address, {
     giwaRpc: process.env.GIWA_RPC,

@@ -16,7 +16,7 @@ Automasi CLI harian untuk **Zayro Trade** ([https://zayro.trade](https://zayro.t
 - **Auto Referral Chain**: Wallet #1 mengikat `REFERRAL_CODE` (jika diisi di `.env`), lalu Wallet #2+ otomatis berantai menggunakan kode referral milik Wallet #1.
 - **Swap ETH → USDC (`swap`)**: Menukar GIWA ETH menjadi Test USDC lewat relayer swap Zayro (di `npm start` default `AUTO_SWAP=false` agar GIWA ETH awet untuk gas).
 - **Deposit, Trade, Stake & Missions**: Otomatis approve & deposit USDC, buka/tutup posisi perp (`OpenIntent`/`CloseIntent`), stake ZAYRO & klaim reward USDC, serta klaim misi eligible (`checkin`, `follow`, `referred`, `username`, `staked`, `first-trade`, `invite`).
-- **Roulette Spin (`spin`)**: Memutar roulette Zayro (`500` points/spin, membutuhkan minimal 1 trade selesai).
+- **Roulette Spin (`spin`)**: Otomatis memutar roulette Zayro di `npm start` (`AUTO_SPIN=true`, `500` points/spin, saat minimal 1 trade selesai) atau manual lewat `node src/cli.js spin`.
 - **Tampilan Terminal Presisi**: Dilengkapi card status berwarna ANSI, badge status, dan tabel ringkasan akhir yang rapi.
 - **Aman**: `keys.txt`, `.env`, `.zayro-sessions.json`, dan `.zayro-swaps.json` otomatis diabaikan oleh `.gitignore`.
 
