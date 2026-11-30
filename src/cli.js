@@ -199,8 +199,8 @@ async function runAutoForKey(pk, referralCode, index, total) {
   }
 
   // 6. Stake ZAYRO & claim USDC rewards
-  await bot.stakeAllZayro().catch((e) => bot.log("err", `Stake: ${e.message}`));
-  await bot.claimStakingRewards().catch((e) => bot.log("err", `Claim rewards: ${e.message}`));
+  await bot.stakeAllZayro().catch((e) => bot.log("err", `Stake: ${e.shortMessage || e.message}`));
+  await bot.claimStakingRewards().catch((e) => bot.log("err", `Claim rewards: ${e.shortMessage || e.message}`));
 
   // 7. Complete daily/eligible missions (reads fresh on-chain staked balance)
   await bot.completeMissions(null).catch((e) => bot.log("err", `Missions: ${e.message}`));
@@ -306,7 +306,7 @@ async function main() {
           wallet1Ref = await bot.getMyReferralCode().catch(() => null);
         }
       } catch (err) {
-        console.log(`  ${c.bRed}[ERR]${c.reset} Wallet #${i + 1} (${shortAddr(entry.address)}): ${err.message}`);
+        console.log(`  ${c.bRed}[ERR]${c.reset} Wallet #${i + 1} (${shortAddr(entry.address)}): ${err.shortMessage || err.message}`);
         summaries.push({
           index: i + 1,
           address: entry.address,
@@ -314,9 +314,10 @@ async function main() {
           walletUsdc: 0,
           exchangeUsdc: 0,
           points: 0,
-          error: err.message,
+          error: err.shortMessage || err.message,
         });
       }
+      if (i < entries.length - 1) await sleep(1000);
     }
     printSummaryTable(summaries);
     return;

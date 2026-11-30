@@ -72,12 +72,12 @@ export class ZayroBot {
 
     this.publicClient = createPublicClient({
       chain: this.chain,
-      transport: http(this.rpcUrl, { timeout: 15000 }),
+      transport: http(this.rpcUrl, { timeout: 15000, retryCount: 3, retryDelay: 1500 }),
     });
     this.walletClient = createWalletClient({
       account: this.account,
       chain: this.chain,
-      transport: http(this.rpcUrl, { timeout: 15000 }),
+      transport: http(this.rpcUrl, { timeout: 15000, retryCount: 3, retryDelay: 1500 }),
     });
 
     const savedSessionPk = getSavedSessionKey(this.address);

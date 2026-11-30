@@ -34,11 +34,11 @@ export async function checkWalletStatus(address, sessionAddress = null, opts = {
 
   const giwaClient = createPublicClient({
     chain: makeGiwaChain(giwaRpc),
-    transport: http(giwaRpc, { timeout: 15000 }),
+    transport: http(giwaRpc, { timeout: 15000, retryCount: 3, retryDelay: 1500 }),
   });
   const sepoliaClient = createPublicClient({
     chain: sepolia,
-    transport: http(sepoliaRpc, { timeout: 15000 }),
+    transport: http(sepoliaRpc, { timeout: 15000, retryCount: 2, retryDelay: 1000 }),
   });
 
   const [
