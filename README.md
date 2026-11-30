@@ -1,22 +1,64 @@
-# Zayro Trade Testnet Automation (GIWA Sepolia)
+# Zayro Trade Testnet Bot (GIWA Sepolia)
 
-Automated CLI system for [Zayro Trade](https://zayro.trade/) on **GIWA Sepolia Testnet** (`Chain ID: 91342`).
+Automasi CLI harian untuk **Zayro Trade** ([https://zayro.trade](https://zayro.trade)) di jaringan **GIWA Sepolia Testnet** (`Chain ID: 91342`) menggunakan Node.js dan `viem`.
 
-## Features
-- **Balance & Bridge Checker (`check`)**: Checks GIWA Sepolia ETH, Ethereum Sepolia ETH (tells you if you need to bridge via `https://sepolia-bridge.giwa.io/` or use `https://faucet.lambda256.io/giwa-sepolia`), Wallet USDC, Exchange USDC, ZAYRO token, Staked ZAYRO, Points, and Missions.
-- **One-Click Trading (`session`)**: Generates & registers an ephemeral session key via EIP-712 `RegisterSessionKey` on `Zayro SessionKeyManager`.
-- **Referral Bind**: Binds `REFERRAL_CODE` (if set in `.env`) on Wallet #1, then automatically chains Wallet #1's referral code to Wallets #2+.
-- **ETH → USDC Swap (`swap`)**: Swaps GIWA ETH for Test USDC via Zayro's relayer swap endpoint (disabled in `auto` by default via `AUTO_SWAP=false` to preserve gas).
-- **Deposit & Trade (`deposit`, `trade`)**: Approves & deposits USDC into Exchange, then signs `OpenIntent` / `CloseIntent` EIP-712 orders with the session key.
-- **Stake ZAYRO (`stake`)**: Approves & stakes ZAYRO tokens to earn USDC rewards, and claims accrued rewards.
-- **Points & Missions (`missions`)**: Sets profile username and claims eligible daily/on-chain missions (`checkin`, `follow`, `referred`, `username`, `staked`, `first-trade`, `invite`).
-- **Roulette Spin (`spin`)**: Spins Zayro roulette (`500` points/spin, requires 1 settled trade).
+> [!WARNING]
+> **DISCLAIMER:**
+> Proyek ini dibuat semata-mata untuk **tujuan edukasi dan pembelajaran** mengenai interaksi smart contract EVM, EIP-712 session key, dan otomasi testnet berbasis Node.js. Segala risiko atau konsekuensi dari penggunaan script ini menjadi tanggung jawab pengguna masing-masing.
 
-## Setup
+---
+
+## Fitur Utama
+
+- **Cek Saldo & Bridge Checker (`check`)**: Mengecek saldo **GIWA Sepolia ETH**, **Ethereum Sepolia ETH** (memberi saran apakah perlu bridge via `https://sepolia-bridge.giwa.io/` atau klaim faucet `https://faucet.lambda256.io/giwa-sepolia`), USDC wallet/exchange, token ZAYRO, staked ZAYRO, points, dan status misi.
+- **Multi-Wallet Otomatis**: Mendukung banyak akun sekaligus (private key `0x...` maupun mnemonic 12/24 kata) melalui `keys.txt` atau `PRIVATE_KEYS` di `.env`.
+- **One-Click Trading (`session`)**: Generate dan registrasi session key EIP-712 (`RegisterSessionKey`) pada kontrak `Zayro SessionKeyManager`, lalu menyimpannya lokal di `.zayro-sessions.json`.
+- **Auto Referral Chain**: Wallet #1 mengikat `REFERRAL_CODE` (jika diisi di `.env`), lalu Wallet #2+ otomatis berantai menggunakan kode referral milik Wallet #1.
+- **Swap ETH → USDC (`swap`)**: Menukar GIWA ETH menjadi Test USDC lewat relayer swap Zayro (di `npm start` default `AUTO_SWAP=false` agar GIWA ETH awet untuk gas).
+- **Deposit, Trade, Stake & Missions**: Otomatis approve & deposit USDC, buka/tutup posisi perp (`OpenIntent`/`CloseIntent`), stake ZAYRO & klaim reward USDC, serta klaim misi eligible (`checkin`, `follow`, `referred`, `username`, `staked`, `first-trade`, `invite`).
+- **Roulette Spin (`spin`)**: Memutar roulette Zayro (`500` points/spin, membutuhkan minimal 1 trade selesai).
+- **Tampilan Terminal Presisi**: Dilengkapi card status berwarna ANSI, badge status, dan tabel ringkasan akhir yang rapi.
+- **Aman**: `keys.txt`, `.env`, `.zayro-sessions.json`, dan `.zayro-swaps.json` otomatis diabaikan oleh `.gitignore`.
+
+---
+
+## Panduan Instalasi & Penggunaan
+
+### 1. Prasyarat
+- Pastikan **Node.js** (v18+ / v20+ / v24+) sudah terinstal (`node -v`).
+
+### 2. Instalasi & Konfigurasi
+1. Install dependensi:
+   ```bash
+   npm install
+   ```
+2. Salin template konfigurasi:
+   ```bash
+   cp .env.example .env
+   cp keys.txt.example keys.txt
+   ```
+3. Isi `keys.txt` dengan **1 private key (`0x...`) atau mnemonic per baris**:
+   ```text
+   # keys.txt
+   0x0000000000000000000000000000000000000000000000000000000000000001
+   word1 word2 word3 ... word12
+   ```
+   *(Opsional)* Atur `REFERRAL_CODE`, `AUTO_SWAP`, atau parameter trade di `.env`.
+
+### 3. Menjalankan Bot
 ```bash
-npm install
-cp .env.example .env
-# Add PRIVATE_KEYS in .env OR create keys.txt (1 private key or mnemonic per line)
-npm run check
+# Jalankan full pipeline harian (default: auto)
 npm start
+
+# Cek saldo GIWA ETH, Sepolia ETH, USDC, ZAYRO & points
+npm run check
+
+# Perintah satuan (opsional)
+node src/cli.js session          # Aktifkan one-click trading
+node src/cli.js swap 0.001       # Swap GIWA ETH -> USDC manual
+node src/cli.js deposit 10       # Deposit USDC ke Exchange
+node src/cli.js trade 10         # Buka posisi trade
+node src/cli.js stake            # Stake ZAYRO & claim USDC rewards
+node src/cli.js missions         # Klaim misi eligible
+node src/cli.js spin             # Putar roulette (500 pts/spin)
 ```
