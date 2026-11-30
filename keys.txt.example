@@ -1,0 +1,3 @@
+# One 0x-prefixed private key or 12/24-word mnemonic per line
+# Copy this file to keys.txt (keys.txt is gitignored)
+0x0000000000000000000000000000000000000000000000000000000000000000

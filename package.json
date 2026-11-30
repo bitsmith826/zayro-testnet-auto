@@ -1,0 +1,16 @@
+{
+  "name": "zayro-testnet-auto",
+  "version": "1.0.0",
+  "description": "Automated testnet bot for Zayro Trade on GIWA Sepolia",
+  "type": "module",
+  "scripts": {
+    "start": "node src/cli.js auto",
+    "check": "node src/cli.js check",
+    "auto": "node src/cli.js auto",
+    "help": "node src/cli.js help"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "viem": "^2.21.0"
+  }
+}

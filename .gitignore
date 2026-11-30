@@ -1,0 +1,9 @@
+node_modules/
+.env
+keys.txt
+.zayro-sessions.json
+.zayro-swaps.json
+*.corrupt.*
+*.tmp.*
+*.log
+.DS_Store
